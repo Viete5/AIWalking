@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 import time
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -195,6 +196,15 @@ def compare(a):
         ui.text(f"{e.distance:.2f} м    {e.count * 0.02:.2f} с    {e.steps} шаг.")
         ui.text(f"{e.distance / max(0.02, e.count * 0.02):.2f} м/с    {e.work:.0f} Дж")
         label(f"Падения  {v.t.falls}    MAE  {e.error / max(1, e.count):.2f}")
+    ui.set_next_item_width(-100)
+    changed, target = ui.slider_float("Цель, м/с", a.s.target, 0, 2.5, "%.2f")
+    if changed:
+        a.s.target = target
+        for v in a.views:
+            v.t.e.target = target
+            v.t.obs = v.t.e.observe()
+    if ui.button("Общий толчок", (-1, 30)):
+        a.push()
     if len(a.views) >= 2 and ui.button("Записать тест в MP4", (-1, 32)):
         out = f"exports/compare-{time.time_ns()}.mp4"
         subprocess.Popen(
@@ -221,7 +231,14 @@ def training(a):
         if ui.button("Открыть папку запуска", (-1, 29)):
             import webbrowser
 
-            webbrowser.open(a.run.resolve().as_uri())
+            if sys.platform == "darwin":
+                subprocess.Popen(["open", str(a.run)])
+            elif sys.platform == "win32":
+                import os
+
+                os.startfile(a.run)
+            else:
+                webbrowser.open(a.run.resolve().as_uri())
         if active:
             for cmd, title in [
                 ("pause", "Продолжить" if (a.run / "pause").exists() else "Пауза"),
@@ -247,7 +264,7 @@ def training(a):
                 a.next_poll = time.monotonic() + 2
                 a.stats = json.loads(path.read_text())
                 with (a.run / "metrics.csv").open() as f:
-                    a.history = list(csv.DictReader(f))[-200:]
+                    a.history = list(deque(csv.DictReader(f), maxlen=200))
                 actor = a.run / "latest.npz"
                 if a.auto_preview and actor.exists():
                     a.load([str(actor)] * a.tiles, preview=True)

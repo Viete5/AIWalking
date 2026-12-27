@@ -109,7 +109,7 @@ def execute(a):
                 if a.resume and key in ("envs", "seed", "control") and value != cfg[key]:
                     raise ValueError(f"При продолжении сохраните {key}")
                 cfg[key] = value
-        if a.lr:
+        if a.lr is not None:
             cfg["ppo"]["learning_rate"] = a.lr
         train(cfg, a.resume, a.run)
     elif cmd in ("play", "compare", None):
@@ -163,7 +163,12 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = parser()
     try:
-        execute(p.parse_args())
+        args = p.parse_args()
+        for field in ("episodes", "steps", "seconds"):
+            value = getattr(args, field, None)
+            if value is not None and value <= 0:
+                p.error(f"--{field} должен быть положительным")
+        execute(args)
     except (OSError, ValueError, RuntimeError, KeyError) as err:
         p.error(str(err))
 

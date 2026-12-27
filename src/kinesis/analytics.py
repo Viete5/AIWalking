@@ -48,7 +48,8 @@ class Trace:
                 self.durations[i, int(self.last[i])] = (e.count - self.changed[i]) * e.dt
                 self.changed[i] = e.count
                 if e.contacts[i]:
-                    self.length = np.linalg.norm(d.xpos[b, :2] - d.xpos[p.feet[1 - i], :2])
+                    axis = np.array([np.cos(e.angle), np.sin(e.angle)])
+                    self.length = abs((d.xpos[b, :2] - d.xpos[p.feet[1 - i], :2]) @ axis)
         self.last = e.contacts.copy()
         row = dict(
             time=e.count * e.dt,
@@ -73,6 +74,9 @@ class Trace:
         for i, name in enumerate(("left", "right")):
             row[name + "_stance"] = self.durations[i, 1]
             row[name + "_swing"] = self.durations[i, 0]
+        for i, b in enumerate(p.feet):
+            for j, axis in enumerate("xyz"):
+                row[f"foot_{i}_{axis}"] = d.xpos[b, j]
         for i in range(p.m.nu):
             name = p.m.actuator(i).name
             row[name + "_q"] = d.qpos[p.q[i]]

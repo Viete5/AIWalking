@@ -104,3 +104,16 @@ def test_gl(tmp_path):
     path = tmp_path / "ui.png"
     run(frames=4, capture=path, size=(1100, 680))
     assert path.stat().st_size > 10000
+
+
+def test_graph_and_raw_evaluation(tmp_path):
+    import csv
+
+    from kinesis import gallery
+
+    with (ROOT / "docs/results/stride.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert int(rows[0]["timesteps"]) == 0 and int(rows[-1]["timesteps"]) == 1001472
+    measured = mean(evaluate(Actor(ROOT / "assets/policies/walker.npz"), 6))
+    assert measured["distance"] == pytest.approx(float(rows[-1]["distance"]), abs=0.05)
+    assert gallery.ASSETS.joinpath("plots/evaluation.png").stat().st_size > 10000

@@ -27,6 +27,13 @@ def config(preset: str = "planar-fast", **changes) -> dict:
         min(c[k] for k in ["steps", "save", "evaluate", "episodes", "envs"]) < 1
         or not 1 <= c["stage"] <= 7
         or not 0 <= c["smooth"] < 1
+        or c["seed"] < 0
+        or c["ppo"]["n_epochs"] < 1
+        or c["ppo"]["learning_rate"] <= 0
+        or not 0 < c["ppo"]["gamma"] <= 1
+        or not 0 <= c["ppo"]["gae_lambda"] <= 1
+        or c["ppo"]["clip_range"] <= 0
+        or c["ppo"]["max_grad_norm"] <= 0
     ):
         raise ValueError("Проверьте бюджет, интервалы, этап и сглаживание")
     if n < 2 or c["ppo"]["batch_size"] < 2 or n % c["ppo"]["batch_size"]:

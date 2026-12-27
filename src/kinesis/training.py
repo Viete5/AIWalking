@@ -81,7 +81,8 @@ def restore(path, base, c, run):
         random.setstate(py)
         np.random.set_state(npstate)
         torch.set_rng_state(cpu)
-        vec._reset_seeds()
+        # PPO.load schedules a reset seed on the concrete VecEnv, behind both wrappers.
+        vec.unwrapped._reset_seeds()
         for i, state in enumerate(workers):
             vec.env_method("rng_state", state, indices=i)
         if gpu and model.device.type in ("mps", "cuda"):
@@ -206,6 +207,10 @@ def train(c: dict, resume=None, run=None):
     torch.set_num_threads(1)
     c = config(**c)
     c.setdefault("task", read("task"))
+    if c["device"] == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA недоступна, попробуйте --device cpu")
+    if c["device"] == "mps" and not torch.backends.mps.is_available():
+        raise ValueError("MPS недоступен, попробуйте --device cpu")
     run = Path(run or RUNS / (c["body"] + "_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f")))
     run.mkdir(parents=True)
     print(run, flush=True)
