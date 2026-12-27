@@ -1,0 +1,128 @@
+<mujoco>
+  <compiler angle="radian" inertiafromgeom="true" inertiagrouprange="0 0" />
+  <option timestep=".004" integrator="implicitfast" iterations="20" cone="elliptic" />
+  <visual>
+    <global offwidth="1920" offheight="1080" fovy="38" />
+    <quality shadowsize="2048" offsamples="2" />
+    <rgba haze=".055 .078 .105 1" />
+    <map fogstart="2" fogend="7" znear=".01" />
+    <headlight ambient=".38 .4 .45" diffuse=".47 .47 .48" specular=".22 .22 .22" />
+  </visual>
+  <default>
+    <joint damping="1.5" armature=".052" axis="0 1 0" />
+    <geom group="0" rgba=".3 .6 1 .6" friction=".88 .005 .001" solref=".012 1" solimp=".9 .95 .002" />
+    <default class="shell">
+      <geom group="1" contype="0" conaffinity="0" mass="0" material="ice" />
+    </default>
+  </default>
+  <asset>
+    <material name="ice" rgba=".84 .89 .94 1" specular=".34" shininess=".48" />
+    <material name="carbon" rgba=".085 .12 .16 1" />
+    <material name="jade" rgba=".13 .93 .72 1" emission=".4" />
+    <material name="floor" rgba=".12 .16 .20 1" reflectance=".09" />
+    <texture type="skybox" builtin="gradient" rgb1=".04 .058 .085" rgb2=".105 .14 .185" width="64" height="384" />
+  </asset>
+  <worldbody>
+    <light pos="-2 -3 5" dir=".4 .5 -1" type="directional" diffuse=".68 .67 .65" />
+    <light pos="1 3 3" dir="0 -1 -.6" type="directional" castshadow="false" diffuse=".26 .4 .5" />
+    <geom name="ground" type="plane" size="0 0 .1" material="floor" group="2" priority="1" />
+    <geom name="block0" type="box" size=".16 2 .06" pos="1.0 0 -2" group="2" material="floor" />
+    <geom name="block1" type="box" size=".16 2 .06" pos="1.32 0 -2" group="2" material="floor" />
+    <geom name="block2" type="box" size=".16 2 .06" pos="1.6400000000000001 0 -2" group="2" material="floor" />
+    <geom name="block3" type="box" size=".16 2 .06" pos="1.96 0 -2" group="2" material="floor" />
+    <geom name="block4" type="box" size=".16 2 .06" pos="2.2800000000000002 0 -2" group="2" material="floor" />
+    <geom name="block5" type="box" size=".16 2 .06" pos="2.6 0 -2" group="2" material="floor" />
+    <geom name="block6" type="box" size=".16 2 .06" pos="2.92 0 -2" group="2" material="floor" />
+    <geom name="block7" type="box" size=".16 2 .06" pos="3.24 0 -2" group="2" material="floor" />
+    <geom name="block8" type="box" size=".16 2 .06" pos="3.56 0 -2" group="2" material="floor" />
+    <geom name="block9" type="box" size=".16 2 .06" pos="3.88 0 -2" group="2" material="floor" />
+    <geom name="block10" type="box" size=".16 2 .06" pos="4.2 0 -2" group="2" material="floor" />
+    <geom name="block11" type="box" size=".16 2 .06" pos="4.52 0 -2" group="2" material="floor" />
+    <body name="pelvis" pos="0 0 .932">
+      <joint name="x" type="slide" axis="1 0 0" damping="0" armature="0" />
+      <joint name="z" type="slide" axis="0 0 1" damping="0" armature="0" />
+      <joint name="pitch" type="hinge" axis="0 1 0" damping="0" armature="0" />
+      <geom type="ellipsoid" size=".112 .177 .1" pos="0 0 .03" mass="10" />
+      <geom type="ellipsoid" size=".116 .18 .11" pos="0 0 .03" class="shell" material="carbon" />
+      <geom type="ellipsoid" size=".119 .176 .084" pos=".01 0 .046" class="shell" material="ice" />
+      <body name="chest" pos="0 0 .146">
+        <geom type="capsule" size=".126 .122" pos="0 0 .202" mass="32" />
+        <geom type="ellipsoid" size=".102 .119 .063" pos="0 0 0" class="shell" material="carbon" />
+        <geom type="ellipsoid" size=".102 .119 .063" pos="0 0 0.054" class="shell" material="carbon" />
+        <geom type="ellipsoid" size=".102 .119 .063" pos="0 0 0.108" class="shell" material="carbon" />
+        <geom type="ellipsoid" size=".132 .19 .194" pos="0 0 .233" class="shell" material="ice" />
+        <geom type="ellipsoid" size=".129 .218 .116" pos=".013 0 .295" class="shell" material="ice" />
+        <geom type="box" size=".009 .048 .009" pos=".143 0 .298" class="shell" material="jade" />
+        <geom type="capsule" size=".056 .06" pos="0 0 .423" class="shell" material="carbon" />
+        <geom type="sphere" size=".11" pos="0 0 .544" mass="5" />
+        <geom type="ellipsoid" size=".118 .108 .145" pos=".01 0 .55" class="shell" material="ice" />
+        <geom type="ellipsoid" size=".106 .109 .079" pos=".035 0 .56" class="shell" material="carbon" />
+        <geom type="ellipsoid" size=".07 .092 .008" pos=".073 0 .568" class="shell" material="jade" />
+      </body>
+      <body name="left_thigh" pos="0 0.105 0">
+        <joint name="left_hip" range="-1.6 .8" axis="0 1 0" />
+        <body name="left_shin" pos="0 0 -.43">
+          <joint name="left_knee" range="-.035 2.37" axis="0 1 0" />
+          <geom type="capsule" size="0.05246 .14" pos="0 0 -.21" mass="3.5" />
+          <geom type="cylinder" size="0.061 0.0488" pos="0 0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+          <geom type="cylinder" size="0.04148 0.00549" pos="0 0.04941 0" class="shell" material="ice" euler="1.5708 0 0" />
+          <geom type="cylinder" size="0.02196 0.00549" pos="0 0.058559999999999994 0" class="shell" material="jade" euler="1.5708 0 0" />
+          <geom type="capsule" size="0.043309999999999994 .158" pos="0 0 -.217" class="shell" material="carbon" />
+          <geom type="ellipsoid" size="0.061 0.061 .181" pos=".009 0 -.194" class="shell" material="ice" />
+          <body name="left_foot" pos="0 0 -.42">
+            <joint name="left_ankle" range="-.69 .65" axis="0 1 0" />
+            <geom type="box" size=".128 .054 .037" pos=".047 0 -.043" mass="1.25" />
+            <geom type="cylinder" size="0.044 0.0352" pos="0 0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+            <geom type="cylinder" size="0.02992 0.00396" pos="0 0.03564 0" class="shell" material="ice" euler="1.5708 0 0" />
+            <geom type="cylinder" size="0.01584 0.00396" pos="0 0.04223999999999999 0" class="shell" material="jade" euler="1.5708 0 0" />
+            <geom type="box" size=".127 .055 .013" pos=".047 0 -.067" class="shell" material="carbon" />
+            <geom type="ellipsoid" size=".135 .058 .044" pos=".051 0 -.038" class="shell" material="ice" />
+            <geom type="box" size=".024 .054 .005" pos="-.049 0 -.054" class="shell" material="jade" />
+          </body>
+        </body>
+        <geom type="capsule" size="0.06708 .14" pos="0 0 -.21" mass="7.5" />
+        <geom type="cylinder" size="0.078 0.062400000000000004" pos="0 0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+        <geom type="cylinder" size="0.053040000000000004 0.007019999999999999" pos="0 0.06318 0" class="shell" material="ice" euler="1.5708 0 0" />
+        <geom type="cylinder" size="0.028079999999999997 0.007019999999999999" pos="0 0.07488 0" class="shell" material="jade" euler="1.5708 0 0" />
+        <geom type="capsule" size="0.05538 .158" pos="0 0 -.217" class="shell" material="carbon" />
+        <geom type="ellipsoid" size="0.078 0.078 .181" pos=".009 0 -.194" class="shell" material="ice" />
+      </body>
+      <body name="right_thigh" pos="0 -0.105 0">
+        <joint name="right_hip" range="-1.6 .8" axis="0 1 0" />
+        <body name="right_shin" pos="0 0 -.43">
+          <joint name="right_knee" range="-.035 2.37" axis="0 1 0" />
+          <geom type="capsule" size="0.05246 .14" pos="0 0 -.21" mass="3.5" />
+          <geom type="cylinder" size="0.061 0.0488" pos="0 -0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+          <geom type="cylinder" size="0.04148 0.00549" pos="0 -0.04941 0" class="shell" material="ice" euler="1.5708 0 0" />
+          <geom type="cylinder" size="0.02196 0.00549" pos="0 -0.058559999999999994 0" class="shell" material="jade" euler="1.5708 0 0" />
+          <geom type="capsule" size="0.043309999999999994 .158" pos="0 0 -.217" class="shell" material="carbon" />
+          <geom type="ellipsoid" size="0.061 0.061 .181" pos=".009 0 -.194" class="shell" material="ice" />
+          <body name="right_foot" pos="0 0 -.42">
+            <joint name="right_ankle" range="-.69 .65" axis="0 1 0" />
+            <geom type="box" size=".128 .054 .037" pos=".047 0 -.043" mass="1.25" />
+            <geom type="cylinder" size="0.044 0.0352" pos="0 -0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+            <geom type="cylinder" size="0.02992 0.00396" pos="0 -0.03564 0" class="shell" material="ice" euler="1.5708 0 0" />
+            <geom type="cylinder" size="0.01584 0.00396" pos="0 -0.04223999999999999 0" class="shell" material="jade" euler="1.5708 0 0" />
+            <geom type="box" size=".127 .055 .013" pos=".047 0 -.067" class="shell" material="carbon" />
+            <geom type="ellipsoid" size=".135 .058 .044" pos=".051 0 -.038" class="shell" material="ice" />
+            <geom type="box" size=".024 .054 .005" pos="-.049 0 -.054" class="shell" material="jade" />
+          </body>
+        </body>
+        <geom type="capsule" size="0.06708 .14" pos="0 0 -.21" mass="7.5" />
+        <geom type="cylinder" size="0.078 0.062400000000000004" pos="0 -0.0 0" class="shell" material="carbon" euler="1.5708 0 0" />
+        <geom type="cylinder" size="0.053040000000000004 0.007019999999999999" pos="0 -0.06318 0" class="shell" material="ice" euler="1.5708 0 0" />
+        <geom type="cylinder" size="0.028079999999999997 0.007019999999999999" pos="0 -0.07488 0" class="shell" material="jade" euler="1.5708 0 0" />
+        <geom type="capsule" size="0.05538 .158" pos="0 0 -.217" class="shell" material="carbon" />
+        <geom type="ellipsoid" size="0.078 0.078 .181" pos=".009 0 -.194" class="shell" material="ice" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left_hip" joint="left_hip" kp="240" kv="17" forcerange="-175 175" />
+    <position name="left_knee" joint="left_knee" kp="205" kv="14" forcerange="-145 145" />
+    <position name="left_ankle" joint="left_ankle" kp="145" kv="9" forcerange="-92 92" />
+    <position name="right_hip" joint="right_hip" kp="240" kv="17" forcerange="-175 175" />
+    <position name="right_knee" joint="right_knee" kp="205" kv="14" forcerange="-145 145" />
+    <position name="right_ankle" joint="right_ankle" kp="145" kv="9" forcerange="-92 92" />
+  </actuator>
+</mujoco>
