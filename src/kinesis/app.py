@@ -105,6 +105,8 @@ class Lab:
         self.views = [View(t) for t in group]
         self.s = Settings()
         self.scenario = "Стандарт"
+        if group[0].actor and len(group) == 1 and group[0].actor.c["stage"] == 1:
+            self.s.target = 0.0
         if preview:
             for i, v in enumerate(self.views):
                 v.t.seed += i

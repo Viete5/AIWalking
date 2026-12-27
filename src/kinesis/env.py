@@ -60,7 +60,11 @@ class Walker(gym.Env):
             self.level = int(rng.integers(1, self.stage))
         _, lo, hi, self.impulse, *_ = self.task["stages"][self.level - 1]
         self.target = opt.get("target", rng.uniform(lo, hi))
-        self.angle = opt.get("angle", 0.0) if self.full else 0.0
+        self.angle = (
+            opt.get("angle", rng.uniform(-0.45, 0.45) if self.full and self.level >= 5 else 0.0)
+            if self.full
+            else 0.0
+        )
         surface = opt.get("surface") or (rng.choice(SURFACES) if self.level == 7 else "flat")
         if self.p.surface != surface:
             self.p = Plant(self.body, self.control, surface)

@@ -1,0 +1,65 @@
+{
+  "system": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": 10,
+  "devices": [
+    "cpu",
+    "mps"
+  ],
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "versions": {
+    "mujoco": "3.17.0",
+    "torch": "2.16.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "imgui-bundle": "1.93.101",
+    "glfw": "2.11.1"
+  },
+  "display": "2.1 Metal - 91.7",
+  "physics_hz": 152941,
+  "control_hz": 8018,
+  "offscreen_fps": 182,
+  "ppo": [
+    {
+      "device": "cpu",
+      "envs": 1,
+      "fps": 3272,
+      "eta_1M_s": 306,
+      "rss_mb": 418
+    },
+    {
+      "device": "cpu",
+      "envs": 4,
+      "fps": 5098,
+      "eta_1M_s": 196,
+      "rss_mb": 418
+    },
+    {
+      "device": "cpu",
+      "envs": 8,
+      "fps": 5642,
+      "eta_1M_s": 177,
+      "rss_mb": 423
+    },
+    {
+      "device": "mps",
+      "envs": 1,
+      "fps": 379,
+      "eta_1M_s": 2639,
+      "rss_mb": 516
+    },
+    {
+      "device": "mps",
+      "envs": 4,
+      "fps": 903,
+      "eta_1M_s": 1107,
+      "rss_mb": 485
+    },
+    {
+      "device": "mps",
+      "envs": 8,
+      "fps": 1616,
+      "eta_1M_s": 619,
+      "rss_mb": 437
+    }
+  ]
+}

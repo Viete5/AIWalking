@@ -41,7 +41,7 @@ def frames(paths, mode, fps, width, height, seconds, captions):
                             e.p.configure(gravity=4)
                     t.tick(settings)
                 v.cam.lookat[:2] = e.p.d.xpos[1, :2]
-                v.cam.distance = max(3.55, 2.4 * height / tile)
+                v.cam.distance = max(3.55, 2.9 * height / tile)
                 v.update(
                     5 if mode == "orbit" else 0, 0, True, range(6) if mode == "analysis" else ()
                 )

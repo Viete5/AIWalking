@@ -107,6 +107,8 @@ class Reports(BaseCallback):
 
     def _on_step(self):
         for info in self.locals["infos"]:
+            if info.get("invalid"):
+                raise ArithmeticError("Нестабильная физика")
             for key, val in info["terms"].items():
                 self.sums["component_" + key] += val
             if "episode" in info:
@@ -191,6 +193,9 @@ class Reports(BaseCallback):
         self.last = n
         if not final:
             while (run / "pause").exists() and not (run / "stop").exists():
+                if (run / "save").exists():
+                    save(run / f"step-{n}.zip", self.model, self.vec, c, actor)
+                    (run / "save").unlink(missing_ok=True)
                 time.sleep(0.15)
             if (run / "stop").exists():
                 save(run / f"step-{n}.zip", self.model, self.vec, c, actor)

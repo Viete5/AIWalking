@@ -26,7 +26,7 @@ def write(path: Path, obj):
 
 def append(path: Path, row: dict):
     with path.open("a", newline="", encoding="utf8") as f:
-        w = csv.DictWriter(f, fieldnames=row)
+        w = csv.DictWriter(f, fieldnames=row, lineterminator="\n")
         if f.tell() == 0:
             w.writeheader()
         w.writerow(row)
