@@ -143,7 +143,7 @@ class View:
                     start + 0.115 * (a * math.cos(v) + b * math.sin(v))
                     for v in np.linspace(0, d.qpos[m.jnt_qposadr[j]], 9)
                 ]
-                for v, w in zip(pts, pts[1:]):
+                for v, w in zip(pts, pts[1:], strict=False):
                     add(v, w, GOLD, 0.006)
         com = d.subtree_com[1]
         floor = [*com[:2], p.height(com[0]) + 0.016]
@@ -169,9 +169,9 @@ class View:
                 if len(pts) > 1:
                     add(a, pts[i - 1])
         if mode == 5 or 5 in layers:
-            for path, color in zip(self.t.trace.paths, (MINT, BLUE)):
+            for path, color in zip(self.t.trace.paths, (MINT, BLUE), strict=False):
                 points = list(path)[::2]
-                for a, b in zip(points, points[1:]):
+                for a, b in zip(points, points[1:], strict=False):
                     add(a, b, color, 0.008)
         if self.drag:
             point = self.anchor()

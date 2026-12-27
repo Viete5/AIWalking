@@ -1,8 +1,9 @@
-import pytest
-import numpy as np
 import mujoco as mj
+import numpy as np
+import pytest
 from gymnasium.utils.env_checker import check_env
 from stable_baselines3.common.env_checker import check_env as sb_check
+
 from kinesis.env import Walker
 
 

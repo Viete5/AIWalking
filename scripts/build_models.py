@@ -101,7 +101,7 @@ def build(full: bool):
     geom(chest, "ellipsoid", ".07 .092 .008", ".073 0 .568", mat="jade")
     for side, s in [("left", 1), ("right", -1)]:
 
-        def hub(b, r):
+        def hub(b, r, s=s):
             for scale, offset, mat in [(1, 0, "carbon"), (0.68, 0.81, "ice"), (0.36, 0.96, "jade")]:
                 geom(
                     b,

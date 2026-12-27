@@ -12,7 +12,7 @@ from imgui_bundle import imgui as ui
 from OpenGL import GL as gl
 from PIL import Image
 
-from . import panels as panels
+from . import panels
 from .backend import CompatibilityRenderer
 from .config import ROOT, RUNS, config
 from .panels import DARK, GOLD, MINT, MUTED, label
@@ -99,7 +99,7 @@ class Lab:
                 raise
             return
         if preview and len(group) == len(self.views) and self.views[0].t.path == paths[0]:
-            for v, t in zip(self.views, group):
+            for v, t in zip(self.views, group, strict=False):
                 v.t.actor = t.actor
             return
         self.views = [View(t) for t in group]
@@ -289,11 +289,11 @@ class Lab:
         W, H = glfw.get_window_size(w)
         fw, fh = glfw.get_framebuffer_size(w)
         sx, sy = fw / W, fh / H
-        l, r, y, b = (0, 0, 0, 0) if self.hidden else (169, 331, 59, 71)
-        width, height = W - l - r, H - y - b
-        self.input(w, l, y, width, height)
+        left, r, y, b = (0, 0, 0, 0) if self.hidden else (169, 331, 59, 71)
+        width, height = W - left - r, H - y - b
+        self.input(w, left, y, width, height)
         if not self.hidden:
-            self.controls(W, H, l, r)
+            self.controls(W, H, left, r)
         n = len(self.views)
         cols = math.ceil(math.sqrt(n))
         rows = math.ceil(n / cols)
@@ -301,9 +301,13 @@ class Lab:
         gl.glClearColor(0.04, 0.055, 0.07, 1.0)
         gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
         for i, v in enumerate(self.views):
-            x0 = l + i % cols * cw
+            x0 = left + i % cols * cw
             y0 = y + i // cols * ch
-            v.update(self.camera, self.mode, self.grid, self.layers, None)
+            distance = v.cam.distance
+            if n > 1:
+                v.cam.distance = max(distance, 2.95 * ch / cw, 3.8)
+            v.update(self.camera, self.mode, self.grid, self.layers)
+            v.cam.distance = distance
             rect = mj.MjrRect(
                 round(x0 * sx), round(fh - (y0 + ch) * sy), round(cw * sx), round(ch * sy)
             )
@@ -315,6 +319,8 @@ class Lab:
                     caption = "EVAL   /   " + caption
                 if n > 1:
                     caption = f"{i + 1:02}   {caption}"
+                if cw < 245:
+                    caption = f"{i + 1:02}   EVAL"
                 if t.done:
                     caption += "   •   СТОП"
                 ui.get_background_draw_list().add_text(
