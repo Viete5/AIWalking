@@ -1,8 +1,10 @@
-from functools import lru_cache
 import copy
 import xml.etree.ElementTree as ET
+from functools import lru_cache
+
 import mujoco as mj
 import numpy as np
+
 from .config import ROOT
 
 SURFACES = ["flat", "up", "down", "steps", "rough", "obstacles"]

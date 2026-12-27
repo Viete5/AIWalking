@@ -11,17 +11,19 @@ from collections import defaultdict
 from datetime import datetime
 from functools import partial
 from pathlib import Path
+
 import numpy as np
 import torch
 import yaml
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.monitor import Monitor
-from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize, VecCheckNan
-from .config import ROOT, RUNS, read, config
+from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecCheckNan, VecNormalize
+
+from .config import ROOT, RUNS, config, read
 from .env import Walker
 from .evaluation import evaluate, mean, passed
-from .storage import atomic, write, append, snapshot, Actor
+from .storage import Actor, append, atomic, snapshot, write
 
 
 def make(c):
@@ -95,6 +97,7 @@ class Reports(BaseCallback):
         self.sums = defaultdict(float)
         self.started = time.monotonic()
         self.last = None
+        self.outcomes = []
 
     def _on_rollout_start(self):
         self.report(False)
@@ -106,7 +109,10 @@ class Reports(BaseCallback):
         for info in self.locals["infos"]:
             for key, val in info["terms"].items():
                 self.sums["component_" + key] += val
-            for key in ("speed", "error", "fall", "work"):
+            if "episode" in info:
+                self.outcomes.append(float(info["fall"]))
+                self.outcomes = self.outcomes[-100:]
+            for key in ("speed", "error", "work"):
                 self.sums[key] += info[key]
         return True
 
@@ -147,6 +153,7 @@ class Reports(BaseCallback):
                 if not np.isfinite(value) and k != "explained_variance":
                     raise ArithmeticError(k)
                 row[k] = value if np.isfinite(value) else None
+            row["fall"] = float(np.mean(self.outcomes)) if self.outcomes else None
             episodes = self.model.ep_info_buffer
             for k, key in [("r", "reward"), ("l", "length")]:
                 row[key] = float(np.mean([e[k] for e in episodes])) if episodes else None

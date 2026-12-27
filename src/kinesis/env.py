@@ -1,11 +1,13 @@
 import math
 from functools import lru_cache
+
 import gymnasium as gym
-import numpy as np
 import mujoco as mj
+import numpy as np
+
 from .config import read
-from .physics import Plant, SURFACES
-from .reward import weights, compose
+from .physics import SURFACES, Plant
+from .reward import compose, weights
 
 task_config = lru_cache(None)(read)
 
@@ -234,7 +236,7 @@ class Walker(gym.Env):
             up=up,
             height=self.height,
             heading=d.xmat[2, 0] * c + d.xmat[2, 3] * s,
-            transfer=transfer,
+            transfer=transfer * min(1.0, abs(split) / 0.52),
             asymmetry=abs(self.bias),
             power=self.power,
             rate=rate,

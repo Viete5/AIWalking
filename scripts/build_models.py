@@ -1,7 +1,7 @@
 """Generate MJCF from bilateral segment definitions. Coordinates in metres."""
 
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def build(full: bool):
@@ -12,12 +12,12 @@ def build(full: bool):
     <global offwidth="1920" offheight="1080" fovy="38"/>
     <quality shadowsize="2048" offsamples="2"/>
     <rgba haze=".055 .078 .105 1"/>
-    <map fogstart="2" fogend="7" znear=".01"/>
-    <headlight ambient=".38 .4 .45" diffuse=".47 .47 .48" specular=".22 .22 .22"/>
+    <map fogstart=".65" fogend="2.45" znear=".01"/>
+    <headlight ambient=".33 .35 .40" diffuse=".47 .47 .48" specular=".22 .22 .22"/>
     </visual>
     <default>
     <joint damping="1.5" armature=".052" axis="0 1 0"/>
-    <geom group="0" rgba=".3 .6 1 .6" friction=".88 .005 .001" solref=".012 1" solimp=".9 .95 .002"/>
+    <geom group="0" friction=".88 .005 .001" solref=".012 1" solimp=".9 .95 .002"/>
     <default class="shell"><geom group="1" contype="0" conaffinity="0" mass="0" material="ice"/></default>
     </default>
     <asset>
@@ -28,8 +28,8 @@ def build(full: bool):
     <texture type="skybox" builtin="gradient" rgb1=".04 .058 .085" rgb2=".105 .14 .185" width="64" height="384"/>
     </asset>
     <worldbody>
-    <light pos="-2 -3 5" dir=".4 .5 -1" type="directional" diffuse=".68 .67 .65"/>
-    <light pos="1 3 3" dir="0 -1 -.6" type="directional" castshadow="false" diffuse=".26 .4 .5"/>
+    <light pos="-2 -3 5" dir=".4 .5 -1" type="directional" diffuse=".51 .51 .50"/>
+    <light pos="1 3 3" dir="0 -1 -.6" type="directional" castshadow="false" diffuse=".22 .33 .4"/>
     <geom name="ground" type="plane" size="0 0 .1" material="floor" group="2" priority="1"/>
     </worldbody>
     <actuator/>

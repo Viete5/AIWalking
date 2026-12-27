@@ -38,7 +38,7 @@ def compose(
         upright=up,
         height=exp(-(((height - 0.91) / 0.14) ** 2)),
         heading=heading,
-        gait=float(transfer and target > 0.2),
+        gait=transfer if target > 0.2 else 0.0,
         asymmetry=asymmetry,
         energy=power,
         action_rate=rate,

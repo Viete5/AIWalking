@@ -1,8 +1,9 @@
+import csv
 import json
 import os
-import csv
-from pathlib import Path
 from contextlib import contextmanager
+from pathlib import Path
+
 import numpy as np
 
 
@@ -54,8 +55,8 @@ class Actor:
     """Portable deterministic inference, no pickle, read-only statistics."""
 
     def __init__(self, path):
-        import zipfile
         import io
+        import zipfile
 
         path = Path(path)
         if path.suffix == ".zip":
