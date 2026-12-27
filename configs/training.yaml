@@ -1,0 +1,52 @@
+default:
+  body: planar
+  seed: 42
+  device: cpu
+  envs: 4
+  backend: dummy
+  control: pd
+  smooth: 0.15
+  reward: full
+  stage: 4
+  curriculum: false
+  randomize: false
+  steps: 1000000
+  save: 50000
+  evaluate: 20000
+  episodes: 6
+  layers: [128,128]
+  log_std: -1.05
+  norm_reward: false
+  ppo:
+    learning_rate: 0.0003
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    n_epochs: 5
+    batch_size: 256
+    n_steps: 512
+    ent_coef: 0.0
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+smoke-test:
+  steps: 2048
+  envs: 2
+  evaluate: 1024
+  episodes: 2
+  ppo: {n_steps: 128, n_epochs: 2}
+planar-fast: {}
+planar-full:
+  curriculum: true
+  stage: 1
+  steps: 5000000
+  ppo: {n_steps: 1024, n_epochs: 10}
+humanoid:
+  body: humanoid
+  curriculum: true
+  stage: 1
+  steps: 10000000
+  layers: [256,256]
+  ppo: {n_steps: 1024, n_epochs: 10, ent_coef: 0.005}
+research:
+  steps: 2000000
+  episodes: 20

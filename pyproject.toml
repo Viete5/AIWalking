@@ -1,0 +1,26 @@
+[project]
+name = "kinesis-walk"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "mujoco>=3.4,<4", "stable-baselines3>=2.7,<3", "torch>=2.8,<3",
+  "gymnasium>=1.2,<2", "numpy>=2,<3", "glfw>=2.8", "PyOpenGL>=3.1.9",
+  "imgui-bundle>=1.92,<1.94", "tensorboard>=2.19", "pyyaml>=6",
+  "matplotlib>=3.10", "pillow>=11", "psutil>=6", "scipy>=1.15"
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[project.scripts]
+kinesis = "kinesis.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kinesis"]
+
+[tool.ruff]
+line-length = 100
