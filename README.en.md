@@ -94,21 +94,38 @@ flowchart LR
    B --> D["Critic · 1"]
 ```
 
-$H=128$ for Planar and $256$ for Humanoid. Playback uses the distribution mean with frozen observation statistics. [Training and GAE](docs/reinforcement_learning.md).
+H = 128 for Planar and 256 for Humanoid. Playback uses the distribution mean with frozen observation statistics. [Training and GAE](docs/reinforcement_learning.md).
 
 ## 08 · Mathematics
 
-$$M(q)\dot v+c(q,v)=S^T\tau+J^Tf+Q_{\mathrm{ext}}$$
+![Dynamics, PD, PPO, COM and work](docs/assets/diagrams/equations.png)
 
-$$\tau=\operatorname{clip}(K_p(q^*-q)-K_d\dot q,-\tau_{\max},\tau_{\max})$$
+<details>
+<summary>LaTeX source</summary>
 
-$$r_t=\Delta t\sum_i w_i f_i$$
+```math
+M(q)\dot v+c(q,v)=S^T\tau+J^Tf+Q_{\mathrm{ext}}
+```
 
-$$L^{\mathrm{clip}}=\mathbb E_t[\min(\rho_t\hat A_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t)]$$
+```math
+\tau=\operatorname{clip}(K_p(q^*-q)-K_d\dot q,-\tau_{\max},\tau_{\max})
+```
 
-$$r_{\mathrm{COM}}=\frac{\sum_i m_i r_i}{\sum_i m_i},\qquad W=\int\sum_i|\tau_i\dot q_i|\,dt$$
+```math
+r_t=\Delta t\sum_i w_i f_i
+```
 
-$M$ is the mass matrix, $S$ selects actuated axes and $J$ is the contact Jacobian. The policy supplies $q^*$ and PD computes a bounded torque. Weighted terms $f_i$ contribute over a control interval $\Delta t$. In PPO, $\rho$ is the new to old action probability ratio and $\hat A$ is estimated advantage. The last line defines centre of mass and absolute mechanical work. Metabolic cost is outside the model. [Reward terms](docs/reward_function.md).
+```math
+L^{\mathrm{clip}}=\mathbb E_t[\min(\rho_t\hat A_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t)]
+```
+
+```math
+r_{\mathrm{COM}}=\frac{\sum_i m_i r_i}{\sum_i m_i},\qquad W=\int\sum_i|\tau_i\dot q_i|\,dt
+```
+
+</details>
+
+M is the mass matrix, S selects actuated axes and J is the contact Jacobian. The policy supplies q∗ and PD computes a bounded torque. Weighted terms fᵢ contribute over a control interval Δt. In PPO, ρ is the new to old action probability ratio and Â is estimated advantage. The last line defines centre of mass and absolute mechanical work. Metabolic cost is outside the model. [Reward terms](docs/reward_function.md).
 
 ## 09 · Curriculum
 

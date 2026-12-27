@@ -94,21 +94,38 @@ flowchart LR
    B --> D["Critic · 1"]
 ```
 
-$H=128$ для Planar и $256$ для Humanoid. В режиме просмотра выбирается среднее распределения с сохранённой нормализацией. [Подробно об обучении и GAE](docs/reinforcement_learning.md).
+H = 128 для Planar и 256 для Humanoid. В режиме просмотра выбирается среднее распределения с сохранённой нормализацией. [Подробно об обучении и GAE](docs/reinforcement_learning.md).
 
 ## 08 · Математическая модель
 
-$$M(q)\dot v+c(q,v)=S^T\tau+J^Tf+Q_{\mathrm{ext}}$$
+![Dynamics, PD, PPO, COM and work](docs/assets/diagrams/equations.png)
 
-$$\tau=\operatorname{clip}(K_p(q^*-q)-K_d\dot q,-\tau_{\max},\tau_{\max})$$
+<details>
+<summary>Исходные формулы LaTeX</summary>
 
-$$r_t=\Delta t\sum_i w_i f_i$$
+```math
+M(q)\dot v+c(q,v)=S^T\tau+J^Tf+Q_{\mathrm{ext}}
+```
 
-$$L^{\mathrm{clip}}=\mathbb E_t[\min(\rho_t\hat A_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t)]$$
+```math
+\tau=\operatorname{clip}(K_p(q^*-q)-K_d\dot q,-\tau_{\max},\tau_{\max})
+```
 
-$$r_{\mathrm{COM}}=\frac{\sum_i m_i r_i}{\sum_i m_i},\qquad W=\int\sum_i|\tau_i\dot q_i|\,dt$$
+```math
+r_t=\Delta t\sum_i w_i f_i
+```
 
-$M$ — матрица масс, $S$ выбирает приводы, $J$ связывает контакты со скоростями, $f$ — реакции. Нейросеть задаёт $q^*$, PD вычисляет момент в пределах $\tau_{\max}$. Награда складывается из компонентов $f_i$ за интервал $\Delta t$. В PPO $\rho$ — отношение вероятностей действий новой и старой политики, $\hat A$ — преимущество. Последняя строка определяет центр масс и абсолютную механическую работу, которая не измеряет метаболизм. [Разбор всех слагаемых](docs/reward_function.md).
+```math
+L^{\mathrm{clip}}=\mathbb E_t[\min(\rho_t\hat A_t,\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t)]
+```
+
+```math
+r_{\mathrm{COM}}=\frac{\sum_i m_i r_i}{\sum_i m_i},\qquad W=\int\sum_i|\tau_i\dot q_i|\,dt
+```
+
+</details>
+
+M — матрица масс, S выбирает приводы, J связывает контакты со скоростями, f — реакции. Нейросеть задаёт q∗, PD вычисляет момент в пределах τₘₐₓ. Награда складывается из компонентов fᵢ за интервал Δt. В PPO ρ — отношение вероятностей действий новой и старой политики, Â — преимущество. Последняя строка определяет центр масс и абсолютную механическую работу, которая не измеряет метаболизм. [Разбор всех слагаемых](docs/reward_function.md).
 
 ## 09 · Программа обучения
 
