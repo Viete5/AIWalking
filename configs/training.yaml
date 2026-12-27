@@ -1,6 +1,6 @@
 default:
   body: planar
-  seed: 42
+  seed: 7
   device: cpu
   envs: 4
   backend: dummy

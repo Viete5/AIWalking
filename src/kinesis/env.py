@@ -102,7 +102,7 @@ class Walker(gym.Env):
         mj.mj_forward(m, d)
         self.prev = np.zeros(m.nu)
         self.queue = [self.prev] * self.delay
-        self.count = self.distance = self.work = self.error = self.steps = self.single = 0
+        self.count = self.distance = self.work = self.error = self.steps = self.bias = 0
         self.contacts = [False, False]
         self.last = -1
         self.slip = self.power = self.speed = 0.0
@@ -196,9 +196,17 @@ class Walker(gym.Env):
             else:
                 low |= b <= 2
                 knee = True
+        left, right = p.feet
+        split = (d.xpos[left, 0] - d.xpos[right, 0]) * c + (d.xpos[left, 1] - d.xpos[right, 1]) * s
+        self.bias = 0.96 * self.bias + 0.04 * split
         transfer = False
         for i in range(2):
-            if touching[i] and not self.contacts[i] and i != self.last:
+            if (
+                touching[i]
+                and not self.contacts[i]
+                and i != self.last
+                and split * (1 - 2 * i) > 0.13
+            ):
                 self.steps += int(self.last != -1)
                 self.last = i
                 transfer = True
@@ -227,6 +235,7 @@ class Walker(gym.Env):
             height=self.height,
             heading=d.xmat[2, 0] * c + d.xmat[2, 3] * s,
             transfer=transfer,
+            asymmetry=abs(self.bias),
             power=self.power,
             rate=rate,
             slip=slip,
