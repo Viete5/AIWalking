@@ -1,0 +1,36 @@
+{
+  "name": "impulse",
+  "seeds": [
+    7,
+    11,
+    23
+  ],
+  "steps": 400000,
+  "episodes": 10,
+  "conditions": [
+    {
+      "push": 0
+    },
+    {
+      "push": 5
+    },
+    {
+      "push": 10
+    },
+    {
+      "push": 15
+    },
+    {
+      "push": 20
+    },
+    {
+      "push": 25
+    },
+    {
+      "push": 30
+    }
+  ],
+  "variants": {
+    "baseline": {}
+  }
+}

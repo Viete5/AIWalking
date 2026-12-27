@@ -112,7 +112,7 @@ def report(folder, name, results, seeds, steps, episodes):
             x = value["mean"] if metric == "distance" else 1 - value["mean"]
             ax.errorbar(x, group, xerr=value["half_ci95"], fmt="o", color="#68E5B2", capsize=4)
         if metric == "fall":
-            ax.set_xlim(-0.05, 1.05)
+            ax.set_xlim(min(-0.05, ax.get_xlim()[0]), max(1.05, ax.get_xlim()[1]))
     for group, r in results.items():
         lines.append(
             f"| {group} | {r['distance']['mean']:.2f} | {r['success']['mean']:.2%} | {1 - r['fall']['mean']:.2%} |"
